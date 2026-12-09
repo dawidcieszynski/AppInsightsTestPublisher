@@ -25,6 +25,7 @@ jobs:
     - name: Build
       run: dotnet build --no-restore src/AppInsightsTestPublisher.csproj -c Release
     - name: Publish
+      if: github.event_name == 'push'
       env:
         APIKEY: ${{ secrets.APIKEY }}
       shell: pwsh
